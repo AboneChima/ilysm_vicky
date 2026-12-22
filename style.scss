@@ -19,7 +19,415 @@ body {
   overflow: hidden;
   perspective: 1000px;
   padding: 50px 0px;
+  
+  // Keep body hidden until start
+  &.not-loaded {
+    .flowers,
+    .signature-container {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+  
+  // Fix mobile flower height
+  @media (max-width: 768px) {
+    padding: 30px 0px;
+  }
+  
+  @media (max-width: 480px) {
+    padding: 20px 0px;
+  }
 }
+
+// Perfect Dynamic Island Music Player
+.music-player-container {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  z-index: 1000;
+  
+  // Start visible at pill size
+  width: 100px;
+  height: 32px;
+  border-radius: 50px;
+  overflow: hidden;
+  
+  // Premium Glass
+  background: linear-gradient(135deg, 
+    rgba(28, 28, 30, 0.95) 0%, 
+    rgba(20, 20, 22, 0.92) 100%);
+  backdrop-filter: blur(60px) saturate(180%);
+  -webkit-backdrop-filter: blur(60px) saturate(180%);
+  
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  
+  // iOS Bevel
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.8),
+    0 4px 16px rgba(0, 0, 0, 0.6),
+    inset 0 1px 2px rgba(255, 255, 255, 0.08),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.6);
+  
+  // Single smooth expansion - content visible and scales naturally
+  animation: perfectExpand 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.3s;
+  
+  // Force GPU acceleration for buttery smooth performance
+  will-change: width, height, border-radius, opacity, transform;
+  transform: translateX(-50%) translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  
+  @media (max-width: 768px) {
+    top: 14px;
+  }
+  
+  @media (max-width: 480px) {
+    top: 12px;
+  }
+}
+
+.music-player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  height: 100%;
+  
+  // No opacity animation - content is always visible
+  // It naturally scales with the container expansion
+  
+  @media (max-width: 480px) {
+    gap: 10px;
+    padding: 6px 10px;
+  }
+}
+
+// Left: Cover + Info
+.player-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  
+  @media (max-width: 480px) {
+    gap: 8px;
+  }
+}
+
+.player-cover {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.7),
+    inset 0 0.5px 1px rgba(255, 255, 255, 0.1);
+  
+  @media (max-width: 480px) {
+    width: 40px;
+    height: 40px;
+    border-radius: 5px;
+  }
+  
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.player-title {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  
+  @media (max-width: 480px) {
+    font-size: 12px;
+  }
+}
+
+.player-artist {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+  
+  @media (max-width: 480px) {
+    font-size: 10px;
+  }
+}
+
+// Center: Controls
+.player-center {
+  display: flex;
+  align-items: center;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  
+  @media (max-width: 480px) {
+    gap: 4px;
+  }
+}
+
+.btn-control {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  @media (max-width: 480px) {
+    width: 26px;
+    height: 26px;
+  }
+  
+  svg {
+    width: 14px;
+    height: 14px;
+    
+    @media (max-width: 480px) {
+      width: 13px;
+      height: 13px;
+    }
+  }
+  
+  &:hover {
+    color: #fff;
+    transform: scale(1.05);
+  }
+  
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.btn-play {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.6),
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    inset 0 1px 2px rgba(255, 255, 255, 0.3),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.1);
+  
+  @media (max-width: 480px) {
+    width: 32px;
+    height: 32px;
+  }
+  
+  svg {
+    width: 14px;
+    height: 14px;
+    
+    @media (max-width: 480px) {
+      width: 13px;
+      height: 13px;
+    }
+  }
+  
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 
+      0 6px 16px rgba(0, 0, 0, 0.7),
+      0 3px 8px rgba(0, 0, 0, 0.5),
+      inset 0 1px 3px rgba(255, 255, 255, 0.4);
+  }
+  
+  &:active {
+    transform: scale(0.96);
+    box-shadow: 
+      0 2px 6px rgba(0, 0, 0, 0.5),
+      inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+  
+  &.playing {
+    animation: pulse 0.5s ease;
+  }
+}
+
+// Right: Waveform
+.player-right {
+  display: flex;
+  align-items: center;
+  
+  @media (max-width: 480px) {
+    display: none;
+  }
+}
+
+.player-waveform {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 16px;
+  
+  .wave {
+    width: 2.5px;
+    height: 5px;
+    background: linear-gradient(to top, 
+      rgba(30, 215, 96, 0.7), 
+      rgba(30, 215, 96, 0.9));
+    border-radius: 2px;
+    animation: wave 0.9s ease-in-out infinite;
+    
+    &:nth-child(1) { animation-delay: 0s; }
+    &:nth-child(2) { animation-delay: 0.09s; }
+    &:nth-child(3) { animation-delay: 0.18s; }
+    &:nth-child(4) { animation-delay: 0.27s; }
+    &:nth-child(5) { animation-delay: 0.36s; }
+  }
+}
+
+// Signature - Better Mobile Support
+.signature-container {
+  position: fixed;
+  bottom: 24px;
+  right: 32px;
+  z-index: 999;
+  opacity: 0;
+  animation: fadeInSig 1s ease-out 2.3s forwards;
+  
+  @media (max-width: 768px) {
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  @media (max-width: 480px) {
+    bottom: 80px; // Move up to avoid flower overlap
+    right: 16px;
+  }
+  
+  .signature-img {
+    max-width: 160px;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
+    
+    @media (max-width: 768px) {
+      max-width: 140px;
+    }
+    
+    @media (max-width: 480px) {
+      max-width: 110px; // Smaller on mobile
+    }
+  }
+}
+
+// Perfect Dynamic Island - Content scales with container
+@keyframes perfectExpand {
+  0% {
+    width: 100px;
+    height: 32px;
+    border-radius: 50px;
+    transform: translateX(-50%) translateZ(0);
+  }
+  
+  100% {
+    width: 380px;
+    height: 60px;
+    border-radius: 30px;
+    transform: translateX(-50%) translateZ(0);
+    
+    @media (max-width: 768px) {
+      width: calc(100vw - 40px);
+      max-width: 380px;
+    }
+    
+    @media (max-width: 480px) {
+      width: calc(100vw - 32px);
+      height: 56px;
+      border-radius: 28px;
+    }
+  }
+}
+
+@keyframes wave {
+  0%, 100% {
+    height: 5px;
+    opacity: 0.4;
+  }
+  50% {
+    height: 16px;
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInSig {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes contentFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.not-loaded * {
+  animation-play-state: paused !important;
+}
+
 
 .night {
   position: fixed;
@@ -34,6 +442,15 @@ body {
 .flowers {
   position: relative;
   transform: scale(0.9);
+  
+  // Make flowers bigger on mobile
+  @media (max-width: 768px) {
+    transform: scale(1.1);
+  }
+  
+  @media (max-width: 480px) {
+    transform: scale(1.3);
+  }
 }
 
 .flower {
@@ -1360,3 +1777,116 @@ body {
 .not-loaded * {
   animation-play-state: paused !important;
 }
+
+// Allow start overlay animations even when page is not-loaded
+.start-overlay,
+.start-overlay * {
+  animation-play-state: running !important;
+}
+
+
+// iOS Style Start Overlay - Clean and Minimal
+.start-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+.start-content {
+  text-align: center;
+  padding: 40px;
+}
+
+.start-icon {
+  font-size: 72px;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeInScale 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+.start-title {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.015em;
+  opacity: 0;
+  animation: fadeInScale 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+
+.start-subtitle {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0 0 48px 0;
+  letter-spacing: -0.01em;
+  opacity: 0;
+  animation: fadeInScale 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+}
+
+.start-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 200px;
+  padding: 14px 32px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 0.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  animation: fadeInScale 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+  
+  // iOS bevel
+  box-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  
+  svg {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-left: -2px;
+  }
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: scale(1.02);
+    
+    svg {
+      transform: translateX(2px);
+    }
+  }
+  
+  &:active {
+    transform: scale(0.98);
+    background: rgba(255, 255, 255, 0.12);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
